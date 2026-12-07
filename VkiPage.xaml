@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev.VkiPage"
+             Title="VKİ Hesaplama"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Vücut Kitle İndeksi (VKİ)"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A" />
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0" Text="Kilo (kg):" FontAttributes="Bold" TextColor="#334155" />
+                <Label Grid.Column="1" x:Name="KiloLabel" Text="70.0 kg" FontAttributes="Bold" TextColor="#0D9488" />
+            </Grid>
+            <Slider x:Name="KiloSlider"
+                    Minimum="30"
+                    Maximum="200"
+                    Value="70"
+                    ValueChanged="OnVkiDegeriDegisti" />
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0" Text="Boy (cm):" FontAttributes="Bold" TextColor="#334155" />
+                <Label Grid.Column="1" x:Name="BoyLabel" Text="170.0 cm" FontAttributes="Bold" TextColor="#0D9488" />
+            </Grid>
+            <Slider x:Name="BoySlider"
+                    Minimum="100"
+                    Maximum="220"
+                    Value="170"
+                    ValueChanged="OnVkiDegeriDegisti" />
+
+            <Border BackgroundColor="White" Stroke="#CBD5E1" Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label x:Name="VkiDegerLabel"
+                           Text="VKİ: 24.22"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="VkiKategoriLabel"
+                           Text="Normal Kilolu"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="#0D9488"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

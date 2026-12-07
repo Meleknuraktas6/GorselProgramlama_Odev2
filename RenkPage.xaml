@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev.RenkPage"
+             Title="Renk Seçici"
+             x:Name="SayfaRoot">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Border BackgroundColor="#FFFFFFCC" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="RGB Renk Seçici"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Kırmızı (Red):" FontAttributes="Bold" TextColor="#DC2626" />
+                        <Label Grid.Column="1" x:Name="RedLabel" Text="73" FontAttributes="Bold" TextColor="#DC2626" />
+                    </Grid>
+                    <Slider x:Name="RedSlider" Minimum="0" Maximum="255" Value="73" ValueChanged="OnRenkSliderChanged" />
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Yeşil (Green):" FontAttributes="Bold" TextColor="#16A34A" />
+                        <Label Grid.Column="1" x:Name="GreenLabel" Text="47" FontAttributes="Bold" TextColor="#16A34A" />
+                    </Grid>
+                    <Slider x:Name="GreenSlider" Minimum="0" Maximum="255" Value="47" ValueChanged="OnRenkSliderChanged" />
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Mavi (Blue):" FontAttributes="Bold" TextColor="#2563EB" />
+                        <Label Grid.Column="1" x:Name="BlueLabel" Text="153" FontAttributes="Bold" TextColor="#2563EB" />
+                    </Grid>
+                    <Slider x:Name="BlueSlider" Minimum="0" Maximum="255" Value="153" ValueChanged="OnRenkSliderChanged" />
+
+                    <Label x:Name="RenkKoduLabel"
+                           Text="#492F99"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#0F172A" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="Kopyala"
+                                BackgroundColor="#0F172A"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="OnKopyalaClicked" />
+
+                        <Button Grid.Column="1"
+                                Text="Rastgele Renk"
+                                BackgroundColor="#7C3AED"
+                                TextColor="White"
+                                CornerRadius="10"
+                                Clicked="OnRastgeleClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

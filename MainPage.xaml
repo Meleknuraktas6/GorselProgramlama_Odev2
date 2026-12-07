@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev.MainPage"
+             Title="Ana Sayfa"
+             BackgroundColor="#F4F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18" VerticalOptions="Center" HorizontalOptions="Center">
+            <Border HeightRequest="170"
+                    WidthRequest="170"
+                    Padding="0"
+                    Stroke="#3B5998"
+                    StrokeThickness="2"
+                    HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="100" />
+                </Border.StrokeShape>
+                <Image Source="profil.jpg"
+                       Aspect="AspectFill" />
+            </Border>
+
+            <Label x:Name="AdSoyadLabel"
+                   Text="Adınız Soyadınız"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="Bilgisayar Mühendisliği • BSM352 Görsel Programlama"
+                   FontSize="14"
+                   TextColor="#475569"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="Sol menüden Kredi Hesaplama, VKİ veya Renk Seçici sayfalarına geçebilirsiniz."
+                   FontSize="13"
+                   TextColor="#64748B"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

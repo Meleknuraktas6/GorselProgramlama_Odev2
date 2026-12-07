@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlamaOdev.KrediPage"
+             Title="Kredi Hesaplama"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Kredi Hesaplama Aracı"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A" />
+            <Label Text="Kredi Türü" FontAttributes="Bold" TextColor="#334155" />
+            <Picker x:Name="KrediTurPicker"
+        Title="Kredi türü seçiniz"
+        TextColor="#0F172A"
+        TitleColor="#64748B"
+        BackgroundColor="White"
+        SelectedIndexChanged="OnKrediTurChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>İhtiyaç Kredisi</x:String>
+                        <x:String>Konut Kredisi</x:String>
+                        <x:String>Taşıt Kredisi</x:String>
+                        <x:String>Ticari Kredisi</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Kredi Tutarı (TL)" FontAttributes="Bold" TextColor="#334155" />
+            <Entry x:Name="TutarEntry"
+       Placeholder="Örn: 50000"
+       PlaceholderColor="#64748B"
+       TextColor="#0F172A"
+       BackgroundColor="White"
+       Keyboard="Numeric" />
+
+            <Label Text="Yıllık Faiz Oranı (%)" FontAttributes="Bold" TextColor="#334155" />
+            <Entry x:Name="FaizEntry"
+       Placeholder="Örn: 36"
+       PlaceholderColor="#64748B"
+       TextColor="#0F172A"
+       BackgroundColor="White"
+       Keyboard="Numeric" />
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0"
+                       Text="Vade (Ay):"
+                       FontAttributes="Bold"
+                       TextColor="#334155"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       x:Name="VadeDegerLabel"
+                       Text="12 Ay"
+                       FontAttributes="Bold"
+                       TextColor="#2563EB"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Slider x:Name="VadeSlider"
+                    Minimum="1"
+                    Maximum="120"
+                    Value="12"
+                    ValueChanged="OnVadeSliderChanged" />
+
+            <Button Text="Hesapla"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="OnHesaplaClicked" />
+
+            <Border BackgroundColor="White" Stroke="#E2E8F0" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="AylikTaksitLabel" Text="Aylık Taksit: -" FontSize="16" FontAttributes="Bold" TextColor="#0F172A" />
+                    <Label x:Name="ToplamOdemeLabel" Text="Toplam Ödeme: -" FontSize="15" TextColor="#334155" />
+                    <Label x:Name="ToplamFaizLabel" Text="Toplam Faiz: -" FontSize="15" TextColor="#334155" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+    
